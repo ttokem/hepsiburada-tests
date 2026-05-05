@@ -1,0 +1,70 @@
+appId: com.pozitron.hepsiburada
+---
+- launchApp:
+    appId: com.pozitron.hepsiburada
+    clearState: true
+
+- waitForAnimationToEnd:
+    timeout: 8000
+
+- scroll
+- scroll
+- scroll
+
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- tapOn:
+    point: "26%,51%"
+
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- tapOn:
+    text: "Ürünü incele"
+    optional: true
+
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- scrollUntilVisible:
+    element:
+      text: "Sepete ekle"
+    direction: DOWN
+    timeout: 10000
+
+- tapOn:
+    text: "Sepete ekle"
+
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Popup'ı kapat
+- tapOn:
+    text: "Kapat"
+    optional: true
+
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# Sepete git
+- tapOn:
+    id: "toolbarCartButton"
+
+- waitForAnimationToEnd:
+    timeout: 5000
+
+# Login olmadan devam et
+- tapOn:
+    text: "Giriş yapmadan devam"
+    optional: true
+
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Sepeti doğrula
+- assertVisible:
+    id: "productName"
+
+- assertVisible:
+    text: ".*TL"
